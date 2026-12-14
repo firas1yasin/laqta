@@ -187,12 +187,18 @@ const DISTRICTS=[
  {n:'الشاطئ',a:['الشاطئ','الشاطي']},{n:'الزهراء',a:['الزهراء','الزهرا']},{n:'السلامة',a:['السلامه']},
  {n:'النهضة',a:['النهضه']},{n:'البساتين',a:['البساتين']},{n:'المحمدية',a:['المحمديه']},
  {n:'الرحاب',a:['الرحاب']},{n:'النزهة',a:['النزهه']},{n:'الربوة',a:['الربوه']},
- {n:'الفيصلية',a:['الفيصليه']},{n:'الحمراء',a:['الحمراء']},{n:'الفلاح',a:['الفلاح']},{n:'طيبة',a:['حي طيبه']}
+ {n:'الفيصلية',a:['الفيصليه']},{n:'الحمراء',a:['الحمراء']},{n:'الفلاح',a:['الفلاح']},{n:'طيبة',a:['حي طيبه']},
+ {n:'البوادي',a:['البوادي']},{n:'العزيزية',a:['العزيزيه']},{n:'مشرفة',a:['مشرفه']},{n:'الورود',a:['الورود']},
+ {n:'الأندلس',a:['الاندلس']},{n:'الرويس',a:['الرويس']},{n:'الشرفية',a:['الشرفيه']},{n:'السليمانية',a:['السليمانيه']},
+ {n:'الواحة',a:['الواحه']},{n:'المرجان',a:['المرجان']},{n:'الصالحية',a:['الصالحيه']},{n:'النسيم',a:['النسيم']},
+ {n:'الأجواد',a:['الاجواد']},{n:'الجامعة',a:['حي الجامعه']},{n:'بني مالك',a:['بني مالك']},{n:'المنار',a:['المنار']},
+ {n:'النخيل',a:['النخيل']},{n:'الريان',a:['الريان']},{n:'الكوثر',a:['الكوثر']},{n:'النزلة',a:['النزله']}
 ];
 const CLUSTERS=[
  ['أبحر الشمالية','أبحر الجنوبية','الشراع','الصواري','الياقوت','الزمرد','اللؤلؤ','الفردوس','الأمواج'],
  ['المحمدية','النعيم','الزهراء','السلامة','النهضة','الشاطئ','البساتين','الخالدية','الروضة','النزهة','الحمراء'],
- ['الصفا','المروة','الربوة','الفيصلية','الرحاب','السامر','الأصيل','الحمدانية','الفلاح','طيبة']
+ ['الصفا','المروة','الربوة','الفيصلية','الرحاب','السامر','الأصيل','الحمدانية','الفلاح','طيبة','البوادي'],
+ ['العزيزية','مشرفة','الورود','الأندلس','الرويس','الشرفية','الجامعة','بني مالك','السليمانية']
 ];
 const TYPES=[
  {n:'أرض',a:['ارض','اراضي','قطعه ارض']},{n:'فيلا',a:['فيلا','فيله','فله','دبلكس','دوبلكس']},
@@ -255,7 +261,10 @@ function parseNums(t){
   while((m=re.exec(t)))nums.push({v:parseFloat(m[0]),i:m.index,e:m.index+m[0].length});
   for(let k=0;k<nums.length;k++){
     if(used.has(k))continue;
-    const n=nums[k],before=t.slice(Math.max(0,n.i-12),n.i),after=t.slice(n.e,n.e+16);
+    const n=nums[k],before=t.slice(Math.max(0,n.i-20),n.i),after=t.slice(n.e,n.e+16);
+    const digits=t.slice(n.i,n.e).replace('.','');
+    if(digits.length>=9||/^05\d{7,}/.test(digits))continue;
+    if(/(رقم|ترخيص|رخصه|جوال|هاتف|واتس|تواصل|مخطط|قطعه|غرف|عمر|الدور|ادوار|حمامات|دورات)\s*[:：]?\s*$/.test(before)&&!/^\s*(م2|م²|متر|م(?![ء-ي])|الف|مليون)/.test(after))continue;
     if(/(شارع|شوارع|عرض)\s*$/.test(before)&&!/(السعر|سوم)/.test(before)){street=n.v;continue}
     if(/^\s*(غرف|غرفه|دور|ادوار|حمام|دورات|مدخل|سنه|سنوات|شوارع|نجوم|مواقف)/.test(after))continue;
     if(/^\s*مليون/.test(after)){
@@ -265,19 +274,38 @@ function parseNums(t){
       if(price===null)price=v;continue;
     }
     if(/^\s*(الف|ك(?![ء-ي])|k)/.test(after)){if(price===null)price=n.v*1000;continue}
-    if(/^\s*(م2|م²|متر|م(?![ء-ي]))/.test(after)||/(مساحه|المساحه|مساحتها|مساحته)\s*$/.test(before)){if(area===null)area=n.v;continue}
+    if(/^\s*(م2|م²|متر|م(?![ء-ي]))/.test(after)||/(مساحه|المساحه|مساحتها|مساحته)[^\d]{0,14}$/.test(before)){if(area===null)area=n.v;continue}
     if(n.v>=10000){if(price===null)price=n.v;continue}
     if(/(سوم|السوم|سعر|السعر|بسعر|الايجار|ايجار|ميزانيه|الميزانيه|حدود|بحدود|ب)\s*$/.test(before)&&n.v>=20&&n.v<10000){if(price===null)price=n.v*1000;continue}
   }
   if(price===null){if(/مليونين/.test(t))price=2e6;else if(/(^|[^ء-ي])ب?مليون(?![ء-ي])/.test(t))price=1e6}
   return {area,price,street};
 }
+/* إعلانات مكتوبة على شكل «العنوان: القيمة» في كل سطر */
+function parseFields(raw){
+  const out={};
+  for(const line of raw.split(/\r?\n/)){
+    const rm=line.match(/^\s*([^:：]{2,30}?)\s*[:：]\s*(.+?)\s*$/);if(!rm)continue;
+    const k=norm(rm[1]).trim(),vRaw=rm[2].trim(),v=norm(vRaw);
+    if(/رقم|ترخيص|رخصه/.test(k))continue;
+    if(/(^| )(الحي|حي|اسم الحي)$/.test(k)){out.district=detectDistrict(' '+v+' ')||vRaw.replace(/^حي\s+/,'')}
+    else if(/مساحه/.test(k)){const n=v.match(/\d+(?:\.\d+)?/);if(n)out.area=parseFloat(n[0])}
+    else if(/(سعر|قيمه|ايجار|المبلغ|ميزانيه)/.test(k)){
+      const p=parseNums(' السعر '+v+' ').price;
+      if(p)out.price=p;else{const n=v.match(/\d+(?:\.\d+)?/);if(n){const x=parseFloat(n[0]);out.price=x<10000?x*1000:x}}
+      if(/ايجار/.test(k))out.deal='rent';
+    }
+    else if(/نوع العقار|^النوع$|^العقار$/.test(k)){const ty=detectType(' '+v+' ');if(ty)out.type=ty}
+    else if(/نوع الاعلان|الغرض|نوع العرض/.test(k)){if(/ايجار/.test(v))out.deal='rent';else if(/بيع/.test(v))out.deal='sale'}
+  }
+  return out;
+}
 function parse(raw){
   const t=norm(raw);
   const isReq=/(مطلوب|ابي |ابغي|ابغا|ابغى|ادور|احتاج|نبي |نبغي|عندي زبون|طالب |يبي )/.test(t);
   const deal=/(ايجار|للايجار|سنوي|شهري|تقبيل)/.test(t)?'rent':'sale';
-  const nums=parseNums(t);
-  return {kind:isReq?'request':'offer',deal,type:detectType(t),district:detectDistrict(t),area:nums.area,price:nums.price,street:nums.street,raw:raw.trim()};
+  const nums=parseNums(t),f=parseFields(raw);
+  return {kind:isReq?'request':'offer',deal:f.deal||deal,type:f.type||detectType(t),district:f.district||detectDistrict(t),area:f.area||nums.area,price:f.price||nums.price,street:nums.street,raw:raw.trim()};
 }
 
 /* ---------- المطابقة ---------- */
