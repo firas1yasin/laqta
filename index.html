@@ -12,6 +12,7 @@
   --bg:#f4f6f5; --card:#ffffff; --text:#14211c; --muted:#5f6f68; --line:#e3e8e5;
   --brand:#0f6e56; --brand-2:#0b5442; --brand-soft:#e1f5ee;
   --ok:#1d7a3f; --ok-soft:#e6f4ea; --warn:#8a5a00; --warn-soft:#fdf1d8;
+  --net:#3c3489; --net-soft:#eeedfe;
   --danger:#a32d2d; --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,12 +22,13 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahom
 header{background:var(--brand);color:#fff;padding:18px 18px 22px;border-radius:0 0 22px 22px}
 .brand-row{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600}
 .logo h1{font-size:21px;font-weight:600;line-height:1.1}
 .logo p{font-size:12px;opacity:.85}
 .pill-demo{font-size:11px;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:20px}
 .greet{margin-top:16px;font-size:14px;opacity:.95}
 .greet b{font-weight:600}
+.greet button{font-family:inherit;background:rgba(255,255,255,.18);border:0;color:#fff;font-size:11px;padding:2px 9px;border-radius:20px;cursor:pointer;margin-right:4px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .stat{background:rgba(255,255,255,.13);border-radius:12px;padding:10px}
 .stat span{display:block;font-size:11px;opacity:.85}
@@ -41,23 +43,28 @@ h2 i{font-size:19px;color:var(--brand)}
 .btn:active{transform:scale(.98)}
 .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn-primary:hover{background:var(--brand-2)}
+.btn-net{background:var(--net);border-color:var(--net);color:#fff}
 .btn-block{width:100%;padding:12px}
 .btn-sm{font-size:13px;padding:7px 12px}
 .btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .sim{display:flex;gap:8px;margin-bottom:14px}
 .sim .btn{flex:1}
 .alert-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
 .badge{font-size:12px;padding:2px 10px;border-radius:20px;font-weight:500;white-space:nowrap}
 .b-ok{background:var(--ok-soft);color:var(--ok)}
 .b-warn{background:var(--warn-soft);color:var(--warn)}
 .b-brand{background:var(--brand-soft);color:var(--brand)}
-.meta{font-size:12px;color:var(--muted)}
+.b-net{background:var(--net-soft);color:var(--net)}
+.meta{font-size:12px;color:var(--muted);text-align:left}
 .a-title{font-size:16px;font-weight:600}
 .a-sub{font-size:13.5px;color:var(--muted);margin:2px 0 8px}
 .for{font-size:13.5px;background:var(--bg);border-radius:10px;padding:8px 10px;margin-bottom:8px}
 .for b{font-weight:600}
+.for.net{background:var(--net-soft);color:var(--net)}
 .why{font-size:12px;color:var(--warn);margin-top:2px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted);margin-top:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .raw{font-size:12.5px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px;margin:6px 0 8px;white-space:pre-wrap;display:none}
 .raw.show{display:block}
 .empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:14px}
@@ -66,9 +73,12 @@ textarea,input,select{font-family:inherit;font-size:15px;width:100%;border:1px s
 textarea{min-height:120px;resize:vertical}
 textarea:focus,input:focus,select:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
 label{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
+label.consent{display:flex;gap:8px;align-items:flex-start;color:var(--text);font-size:13px;margin-top:12px;cursor:pointer}
+label.consent input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--brand)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{font-family:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;padding:5px 10px;border-radius:20px;cursor:pointer;color:var(--text)}
 .chip:hover{border-color:var(--brand);color:var(--brand)}
+.lic{display:inline-block;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--muted);direction:ltr}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .field{background:var(--bg);border-radius:10px;padding:8px 10px}
 .field span{display:block;font-size:11.5px;color:var(--muted)}
@@ -82,20 +92,26 @@ label{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .err{color:var(--danger);font-size:12.5px;margin-top:6px;display:none}
 .err.show{display:block}
+.net-card{background:var(--net-soft);border-color:#d6d3f7}
+.net-card .row{display:flex;justify-content:space-around;text-align:center;margin:8px 0 6px}
+.net-card .row b{display:block;font-size:20px;color:var(--net)}
+.net-card .row span{font-size:12px;color:var(--net)}
+.net-card p{font-size:12.5px;color:var(--net)}
+.foot{text-align:center;font-size:12.5px;margin-top:22px;color:var(--muted)}
+.foot a{color:var(--brand)}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .inner{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav .inner{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{font-family:inherit;background:none;border:0;padding:9px 0 10px;color:var(--muted);font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
 nav button i{font-size:23px}
 nav button.active{color:var(--brand);font-weight:600}
 .dot{position:absolute;top:6px;left:calc(50% - 18px);background:#d64545;color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 4px}
 .dot.show{display:flex}
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-120px);background:var(--text);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:50;transition:transform .35s ease;max-width:92vw;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-140px);background:var(--text);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:50;transition:transform .35s ease;max-width:92vw;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .flash{animation:flash 1.4s ease}
 @keyframes flash{0%{background:var(--ok-soft)}100%{background:var(--card)}}
 .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
 .small-link{font-family:inherit;background:none;border:0;color:var(--brand);font-size:12.5px;cursor:pointer;padding:0}
-.sep{height:1px;background:var(--line);margin:12px 0}
 </style>
 </head>
 <body>
@@ -103,16 +119,16 @@ nav button.active{color:var(--brand);font-weight:600}
   <header>
     <div class="brand-row">
       <div class="logo">
-        <div class="logo-mark" style="font-weight:600">ل</div>
+        <div class="logo-mark">ل</div>
         <div><h1>لقطة</h1><p>عيونك في سوق العقار</p></div>
       </div>
       <span class="pill-demo">نسخة تجريبية</span>
     </div>
-    <p class="greet"><span id="hello">صباح الخير</span>، <b id="office">مكتب أبو محمد العقاري</b> <button id="btn-office" style="font-family:inherit;background:rgba(255,255,255,.18);border:0;color:#fff;font-size:11px;padding:2px 9px;border-radius:20px;cursor:pointer;margin-right:4px">تعديل</button></p>
+    <p class="greet"><span id="hello">صباح الخير</span>، <b id="office">مكتب أبو محمد العقاري</b> <button id="btn-office">تعديل</button></p>
     <div class="stats">
       <div class="stat"><span>زبائنك</span><b id="s-clients">0</b></div>
-      <div class="stat"><span>عروض فحصناها</span><b id="s-scanned">0</b></div>
-      <div class="stat"><span>لقطات لزبائنك</span><b id="s-matches">0</b></div>
+      <div class="stat"><span>عروضك</span><b id="s-mine">0</b></div>
+      <div class="stat"><span>لقطات</span><b id="s-matches">0</b></div>
     </div>
   </header>
 
@@ -126,11 +142,44 @@ nav button.active{color:var(--brand);font-weight:600}
       <div id="alerts"></div>
     </section>
 
+    <!-- MINE -->
+    <section class="view" id="v-mine">
+      <div class="card net-card">
+        <b style="font-size:15px;color:var(--net)"><i class="ti ti-affiliate"></i> شبكة الدلالين</b>
+        <div class="row">
+          <div><b id="n-brokers">12</b><span>دلال</span></div>
+          <div><b id="n-offers">0</b><span>عرض</span></div>
+          <div><b id="n-reqs">0</b><span>طلب زبون</span></div>
+        </div>
+        <p>لما يكون عرضك يناسب زبون عند دلال ثاني، أو عرضه يناسب زبونك، نوصلكم ببعض وتتفقون على تقسيم العمولة. اسم زبونك ورقمه ما يطلعان لأي أحد، والشبكة تشوف مواصفات الطلب بس.</p>
+      </div>
+      <h2><i class="ti ti-home-dollar"></i>عروضي</h2>
+      <div id="mine"></div>
+      <button class="btn btn-block" id="btn-show-mine" style="margin-bottom:10px"><i class="ti ti-plus"></i>أضف عرض</button>
+      <div class="card" id="mine-form" style="display:none">
+        <div class="grid2">
+          <div><label>النوع</label><select id="m-type"></select></div>
+          <div><label>العرض</label><select id="m-deal"><option value="sale">للبيع</option><option value="rent">للإيجار</option></select></div>
+        </div>
+        <label>الحي</label>
+        <select id="m-district"></select>
+        <div class="grid2">
+          <div><label>المساحة (م²)</label><input id="m-area" inputmode="numeric" placeholder="600"></div>
+          <div><label>السعر (ريال)</label><input id="m-price" inputmode="numeric" placeholder="800000"></div>
+        </div>
+        <label>رقم ترخيص الإعلان</label>
+        <input id="m-license" inputmode="numeric" placeholder="7200000000" style="direction:ltr;text-align:right">
+        <p class="hint">قريباً: تكتب رقم الترخيص بس، ونجيب باقي التفاصيل من الهيئة العامة للعقار.</p>
+        <div class="err" id="m-err">اكتب السعر ورقم ترخيص الإعلان</div>
+        <button class="btn btn-primary btn-block" id="btn-add-mine" style="margin-top:12px">حفظ العرض</button>
+      </div>
+    </section>
+
     <!-- ADD -->
     <section class="view" id="v-add">
       <h2><i class="ti ti-clipboard-text"></i>الصق إعلان أو طلب</h2>
       <div class="card">
-        <textarea id="inp" placeholder="الصق هنا أي إعلان أو طلب وصلك على الواتساب أو شفته في حراج، بأي أسلوب كتابة"></textarea>
+        <textarea id="inp" placeholder="الصق هنا أي إعلان أو طلب وصلك على الواتساب، بأي أسلوب كتابة"></textarea>
         <p class="hint">أو جرّب مثال جاهز:</p>
         <div class="chips" id="examples"></div>
         <div class="err" id="inp-err">اكتب أو الصق رسالة أول</div>
@@ -157,6 +206,7 @@ nav button.active{color:var(--brand);font-weight:600}
           <div><label>المساحة (م²)</label><input id="f-area" inputmode="numeric" placeholder="600"></div>
           <div><label>الميزانية (ريال)</label><input id="f-budget" inputmode="numeric" placeholder="800000"></div>
         </div>
+        <label class="consent"><input type="checkbox" id="f-consent">الزبون موافق إننا نحفظ طلبه وبيانات تواصله، حسب سياسة الخصوصية</label>
         <div class="err" id="form-err">اكتب الاسم والميزانية</div>
         <button class="btn btn-primary btn-block" id="btn-add-client" style="margin-top:12px">حفظ الزبون</button>
       </div>
@@ -164,10 +214,13 @@ nav button.active{color:var(--brand);font-weight:600}
         <button class="small-link" id="btn-reset"><i class="ti ti-refresh"></i> إعادة التجربة من البداية</button>
       </div>
     </section>
+
+    <p class="foot"><a href="privacy.html">سياسة الخصوصية</a></p>
   </main>
 
   <nav><div class="inner">
     <button data-v="home" class="active"><span class="dot" id="dot">0</span><i class="ti ti-bell"></i>التنبيهات</button>
+    <button data-v="mine"><i class="ti ti-home-dollar"></i>عروضي</button>
     <button data-v="add"><i class="ti ti-circle-plus"></i>أضف إعلان</button>
     <button data-v="clients"><i class="ti ti-users"></i>زبائني</button>
   </div></nav>
@@ -218,13 +271,24 @@ const SEED_CLIENTS=[
  {id:'c3',name:'أم فهد',deal:'sale',type:'فيلا',district:'الأصيل',area:400,budget:2000000},
  {id:'c4',name:'أبو ريان',deal:'sale',type:'شقة',district:'الصواري',area:150,budget:900000}
 ];
-
-/* ---------- الحالة ---------- */
-const KEY='laqta_demo_v1';
-let S=load();
-function fresh(){return {office:'مكتب أبو محمد العقاري',clients:JSON.parse(JSON.stringify(SEED_CLIENTS)),offers:[],alerts:[],scanned:0,unseen:0}}
-function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return fresh()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* عروض الدلال نفسه */
+const SEED_MINE=[
+ {id:'m1',type:'أرض',deal:'sale',district:'أبحر الجنوبية',area:700,price:950000,license:'7200481123'},
+ {id:'m2',type:'شقة',deal:'rent',district:'النهضة',area:140,price:38000,license:'7200519874'}
+];
+/* شبكة تجريبية: طلبات زبائن عند دلالين ثانيين (بدون أسماء) */
+const NET_REQS=[
+ {id:'nr1',type:'شقة',deal:'rent',district:'النهضة',area:130,budget:40000},
+ {id:'nr3',type:'فيلا',deal:'sale',district:'الصفا',area:500,budget:2500000}
+];
+/* أحداث تنزل أثناء المحاكاة من الشبكة */
+const NET_EVENTS=[
+ {kind:'netOffer',o:{type:'محل',deal:'rent',district:'المروة',area:85,price:55000,license:'7200633410'}},
+ {kind:'netReq',r:{id:'nr2',type:'أرض',deal:'sale',district:'أبحر الجنوبية',area:700,budget:1000000}},
+ {kind:'netOffer',o:{type:'شقة',deal:'sale',district:'الياقوت',area:155,price:880000,license:'7200702268'}}
+];
+const SIM=[{m:0},{n:0},{m:1},{n:1},{m:2},{n:2},{m:3},{m:4}];
+const NET_BASE={brokers:12,offers:37,reqs:21};
 
 /* ---------- تحليل النص ---------- */
 const AL='[\\u0621-\\u064A]';
@@ -330,6 +394,19 @@ function score(o,c){
   return s>=55?{s:Math.min(s,100),why}:null;
 }
 
+/* ---------- الحالة ---------- */
+const KEY='laqta_demo_v2';
+const clone=x=>JSON.parse(JSON.stringify(x));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function mk(kind,o,c,sc,source){return {id:'a'+uid(),kind,o:clone(o),c:clone(c),s:sc.s,why:sc.why,ts:Date.now(),source}}
+function fresh(){
+  const s={office:'مكتب أبو محمد العقاري',clients:clone(SEED_CLIENTS),mine:clone(SEED_MINE),netReqs:clone(NET_REQS),netOffers:[],offers:[],alerts:[],unseen:0};
+  for(const m of s.mine)for(const r of s.netReqs){const sc=score(m,r);if(sc)s.alerts.push(mk('mine-net',m,r,sc,'شبكة الدلالين'))}
+  s.unseen=s.alerts.length;return s;
+}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
 /* ---------- تنسيق ---------- */
 function money(v,deal){
   if(!v)return '—';
@@ -340,59 +417,93 @@ function dealTxt(d){return d==='rent'?'للإيجار':'للبيع'}
 function ago(ts){const m=Math.round((Date.now()-ts)/60000);if(m<1)return 'الآن';if(m===1)return 'قبل دقيقة';if(m<60)return 'قبل '+m+' دقيقة';const h=Math.round(m/60);return h===1?'قبل ساعة':'قبل '+h+' ساعات'}
 function esc(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
 function initials(n){return n.replace(/^(أبو|ابو|أم|ام)\s+/,'').trim().charAt(0)||'؟'}
-function clientLine(c){return (c.deal==='rent'?'إيجار ':'شراء ')+c.type+' في '+(c.district||'أي حي')+(c.area?' · '+c.area+' م²':'')+' · حتى '+money(c.budget,c.deal)}
+function reqLine(c){return (c.deal==='rent'?'إيجار ':'شراء ')+c.type+' في '+(c.district||'أي حي')+(c.area?' · '+c.area+' م²':'')+' · حتى '+money(c.budget,c.deal)}
+function offerSub(o){return (o.area?o.area+' م² · ':'')+money(o.price,o.deal)+(o.street?' · شارع '+o.street+' م':'')}
 
 /* ---------- العمليات ---------- */
-function ingestOffer(o,source){
-  o.id='o'+Date.now()+Math.random().toString(36).slice(2,6);o.ts=Date.now();o.source=source;
-  S.offers.push(o);S.scanned++;
-  let hits=0;
-  for(const c of S.clients){const r=score(o,c);if(r){S.alerts.unshift({id:'a'+o.id+c.id,offerId:o.id,clientId:c.id,s:r.s,why:r.why,ts:Date.now()});hits++}}
-  S.unseen+=hits;save();render();
-  return hits;
+function push(list){S.alerts.unshift(...list);list.forEach(a=>a.fresh=true);S.unseen+=list.length;save();render();return list.length}
+function ingestMarket(o,source){
+  o.id='o'+uid();o.ts=Date.now();S.offers.push(o);
+  const out=[];for(const c of S.clients){const sc=score(o,c);if(sc)out.push(mk('market',o,c,sc,source))}
+  return push(out);
+}
+function ingestNetOffer(o){
+  o.id='n'+uid();S.netOffers.push(o);
+  const out=[];for(const c of S.clients){const sc=score(o,c);if(sc)out.push(mk('net-offer',o,c,sc,'شبكة الدلالين'))}
+  return push(out);
+}
+function addNetReq(r){
+  S.netReqs.push(r);
+  const out=[];for(const m of S.mine){const sc=score(m,r);if(sc)out.push(mk('mine-net',m,r,sc,'شبكة الدلالين'))}
+  return push(out);
+}
+function addMine(m){
+  m.id='m'+uid();S.mine.push(m);
+  const out=[];
+  for(const c of S.clients){const sc=score(m,c);if(sc)out.push(mk('mine-own',m,c,sc,'عروضك'))}
+  for(const r of S.netReqs){const sc=score(m,r);if(sc)out.push(mk('mine-net',m,r,sc,'شبكة الدلالين'))}
+  return push(out);
 }
 function addClient(c){
-  c.id='c'+Date.now();S.clients.push(c);
-  let hits=0;
-  for(const o of S.offers){const r=score(o,c);if(r){S.alerts.unshift({id:'a'+o.id+c.id,offerId:o.id,clientId:c.id,s:r.s,why:r.why,ts:Date.now()});hits++}}
-  S.unseen+=hits;save();render();return hits;
+  c.id='c'+uid();S.clients.push(c);
+  const out=[];
+  for(const o of S.offers){const sc=score(o,c);if(sc)out.push(mk('market',o,c,sc,'إعلان محفوظ'))}
+  for(const o of S.netOffers){const sc=score(o,c);if(sc)out.push(mk('net-offer',o,c,sc,'شبكة الدلالين'))}
+  for(const m of S.mine){const sc=score(m,c);if(sc)out.push(mk('mine-own',m,c,sc,'عروضك'))}
+  return push(out);
 }
 
 /* ---------- العرض ---------- */
+function alertCard(a){
+  const o=a.o,c=a.c,isNet=a.kind==='net-offer'||a.kind==='mine-net',isMine=a.kind.startsWith('mine');
+  const score=`<span class="badge ${a.s>=85?'b-ok':'b-warn'}">تطابق ${a.s}٪</span>`;
+  const tag=isNet?'<span class="badge b-net">شبكة الدلالين</span>':(isMine?'<span class="badge b-brand">عرضك</span>':'');
+  const why=a.why.length?'<div class="why"><i class="ti ti-info-circle"></i> '+a.why.map(esc).join(' · ')+'</div>':'';
+  let forHtml,acts;
+  if(a.kind==='mine-net'){
+    forHtml=`<div class="for net"><i class="ti ti-affiliate" style="vertical-align:-2px"></i> يناسب زبون عند دلال في الشبكة<div class="note" style="color:var(--net)">طلبه: ${esc(reqLine(c))}</div>${why}</div>`;
+    acts=a.coop?'<span class="badge b-net">بانتظار موافقة الدلال</span>':`<button class="btn btn-net btn-sm" data-act="coop" data-id="${a.id}"><i class="ti ti-heart-handshake"></i>اعرض التعاون</button>`;
+  }else{
+    forHtml=`<div class="for"><i class="ti ti-user" style="vertical-align:-2px"></i> تناسب زبونك: <b>${esc(c.name)}</b> (${esc(reqLine(c))})${why}${a.kind==='net-offer'?'<div class="note">صاحب العرض دلال في الشبكة، ويظهر اسمه لما يوافق على التعاون.</div>':''}</div>`;
+    acts=a.kind==='net-offer'
+      ?(a.coop?'<span class="badge b-net">بانتظار موافقة الدلال</span>':`<button class="btn btn-net btn-sm" data-act="coop" data-id="${a.id}"><i class="ti ti-heart-handshake"></i>اطلب تعاون</button>`)
+      :`<button class="btn btn-primary btn-sm" data-act="send" data-id="${a.id}"><i class="ti ti-brand-whatsapp"></i>أرسل للزبون</button>`+(o.raw?`<button class="btn btn-sm" data-act="raw" data-id="${a.id}">النص الأصلي</button>`:'');
+  }
+  return `<div class="card ${a.fresh?'flash':''}">
+    <div class="alert-top"><div class="badges">${score}${tag}</div><span class="meta">${ago(a.ts)} · ${esc(a.source)}</span></div>
+    <div class="a-title">${isMine?'عرضك: ':''}${esc(o.type)} ${dealTxt(o.deal)} في ${esc(o.district||'حي غير محدد')}</div>
+    <div class="a-sub">${offerSub(o)}${o.license?' · <span class="lic">'+esc(o.license)+'</span>':''}</div>
+    ${forHtml}
+    ${o.raw?`<div class="raw">${esc(o.raw)}</div>`:''}
+    <div class="actions">${acts}<button class="btn btn-ghost btn-sm" data-act="dis" data-id="${a.id}">تجاهل</button></div></div>`;
+}
 function render(){
   document.getElementById('office').textContent=S.office||'مكتب أبو محمد العقاري';
   document.getElementById('hello').textContent=new Date().getHours()<12?'صباح الخير':'مساء الخير';
   document.getElementById('s-clients').textContent=S.clients.length;
-  document.getElementById('s-scanned').textContent=S.scanned;
+  document.getElementById('s-mine').textContent=S.mine.length;
   document.getElementById('s-matches').textContent=S.alerts.length;
+  document.getElementById('n-brokers').textContent=NET_BASE.brokers;
+  document.getElementById('n-offers').textContent=NET_BASE.offers+S.netOffers.length;
+  document.getElementById('n-reqs').textContent=NET_BASE.reqs+S.netReqs.length;
   const dot=document.getElementById('dot');dot.textContent=S.unseen;dot.classList.toggle('show',S.unseen>0);
   const box=document.getElementById('alerts');
-  if(!S.alerts.length){box.innerHTML='<div class="card empty"><i class="ti ti-binoculars"></i>ما فيه تنبيهات للحين.<br>اضغط «شغّل محاكاة السوق» أو الصق إعلان من «أضف إعلان».</div>'}
-  else box.innerHTML=S.alerts.map(a=>{
-    const o=S.offers.find(x=>x.id===a.offerId),c=S.clients.find(x=>x.id===a.clientId);if(!o||!c)return '';
-    const cls=a.s>=85?'b-ok':'b-warn';
-    return `<div class="card ${a.fresh?'flash':''}" data-a="${a.id}">
-      <div class="alert-top"><span class="badge ${cls}">تطابق ${a.s}٪</span><span class="meta">${ago(o.ts)} · ${esc(o.source)}</span></div>
-      <div class="a-title">${esc(o.type)} ${dealTxt(o.deal)} في ${esc(o.district||'حي غير محدد')}</div>
-      <div class="a-sub">${o.area?o.area+' م² · ':''}${money(o.price,o.deal)}${o.street?' · شارع '+o.street+' م':''}</div>
-      <div class="for"><i class="ti ti-user" style="vertical-align:-2px"></i> تناسب زبونك: <b>${esc(c.name)}</b> (${esc(clientLine(c))})${a.why.length?'<div class="why"><i class="ti ti-info-circle"></i> '+a.why.map(esc).join(' · ')+'</div>':''}</div>
-      <div class="raw">${esc(o.raw)}</div>
-      <div class="actions">
-        <button class="btn btn-primary btn-sm" data-send="${a.id}"><i class="ti ti-brand-whatsapp"></i>أرسل للزبون</button>
-        <button class="btn btn-sm" data-raw="${a.id}">النص الأصلي</button>
-        <button class="btn btn-ghost btn-sm" data-dis="${a.id}">تجاهل</button>
-      </div></div>`;
-  }).join('');
+  box.innerHTML=S.alerts.length?S.alerts.map(alertCard).join('')
+    :'<div class="card empty"><i class="ti ti-binoculars"></i>ما فيه تنبيهات للحين.<br>اضغط «شغّل محاكاة السوق» أو الصق إعلان من «أضف إعلان».</div>';
   S.alerts.forEach(a=>delete a.fresh);
-  const cl=document.getElementById('clients');
-  cl.innerHTML=S.clients.length?S.clients.map(c=>{
-    const n=S.alerts.filter(a=>a.clientId===c.id).length;
+  document.getElementById('mine').innerHTML=S.mine.length?S.mine.map(m=>{
+    const n=S.alerts.filter(a=>a.kind.startsWith('mine')&&a.o.id===m.id).length;
+    return `<div class="card"><div class="alert-top"><b style="font-size:15px">${esc(m.type)} ${dealTxt(m.deal)} في ${esc(m.district)}</b>${n?`<span class="badge b-ok">${n} ${n===1?'لقطة':'لقطات'}</span>`:'<span class="badge b-brand">ندوّر…</span>'}</div>
+      <div class="a-sub" style="margin:0">${offerSub(m)}</div><div style="margin-top:6px"><span class="note">ترخيص الإعلان: </span><span class="lic">${esc(m.license)}</span></div></div>`}).join('')
+    :'<div class="card empty"><i class="ti ti-home-dollar"></i>ما أضفت عروض للحين</div>';
+  document.getElementById('clients').innerHTML=S.clients.length?S.clients.map(c=>{
+    const n=S.alerts.filter(a=>a.kind!=='mine-net'&&a.c.id===c.id).length;
     return `<div class="card client"><div class="avatar">${esc(initials(c.name))}</div>
-      <div class="client-info"><b>${esc(c.name)}</b><p>${esc(clientLine(c))}</p></div>
+      <div class="client-info"><b>${esc(c.name)}</b><p>${esc(reqLine(c))}</p></div>
       ${n?`<span class="badge b-ok">${n} ${n===1?'لقطة':'لقطات'}</span>`:'<span class="badge b-brand">ندوّر…</span>'}</div>`}).join('')
     :'<div class="card empty"><i class="ti ti-users"></i>ما عندك زبائن للحين</div>';
 }
-function toast(msg){const t=document.getElementById('toast');document.getElementById('toast-t').textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+function toast(msg){const t=document.getElementById('toast');document.getElementById('toast-t').textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3000);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
 function go(v){
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='v-'+v));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
@@ -403,11 +514,13 @@ function go(v){
 /* ---------- الأحداث ---------- */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.getElementById('alerts').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.dis){S.alerts=S.alerts.filter(a=>a.id!==b.dataset.dis);save();render()}
-  if(b.dataset.raw){b.closest('.card').querySelector('.raw').classList.toggle('show')}
-  if(b.dataset.send){
-    const a=S.alerts.find(x=>x.id===b.dataset.send),o=S.offers.find(x=>x.id===a.offerId),c=S.clients.find(x=>x.id===a.clientId);
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const a=S.alerts.find(x=>x.id===b.dataset.id);if(!a)return;
+  if(b.dataset.act==='dis'){S.alerts=S.alerts.filter(x=>x.id!==a.id);save();render()}
+  if(b.dataset.act==='raw'){b.closest('.card').querySelector('.raw').classList.toggle('show')}
+  if(b.dataset.act==='coop'){a.coop=true;save();render();toast(a.kind==='mine-net'?'أرسلنا عرض التعاون للدلال صاحب الزبون. لو وافق، يوصلك رقمه وتتفقون على العمولة.':'أرسلنا طلب تعاون للدلال صاحب العرض. لو وافق، يوصلك رقمه وتتفقون على العمولة.')}
+  if(b.dataset.act==='send'){
+    const o=a.o,c=a.c;
     const msg=`هلا ${c.name}، لقيت لك ${o.type} ${dealTxt(o.deal)} في ${o.district||''}${o.area?' مساحة '+o.area+' م²':''} بـ ${money(o.price,o.deal)}. تبي التفاصيل ونرتب موعد معاينة؟`;
     window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
   }
@@ -415,36 +528,43 @@ document.getElementById('alerts').addEventListener('click',e=>{
 
 /* المحاكاة */
 let simTimer=null,simIdx=0;
-const simOffers=EXAMPLES.filter(x=>!/مطلوب/.test(x.t));
-document.getElementById('btn-sim').onclick=function(){
-  const lbl=this.querySelector('span'),ic=this.querySelector('i');
-  if(simTimer){clearInterval(simTimer);simTimer=null;lbl.textContent='شغّل محاكاة السوق';ic.className='ti ti-player-play';return}
-  lbl.textContent='أوقف المحاكاة';ic.className='ti ti-player-pause';
+const simBtn=document.getElementById('btn-sim');
+function simLabel(on){simBtn.querySelector('span').textContent=on?'أوقف المحاكاة':'شغّل محاكاة السوق';simBtn.querySelector('i').className=on?'ti ti-player-pause':'ti ti-player-play'}
+simBtn.onclick=function(){
+  if(simTimer){clearInterval(simTimer);simTimer=null;simLabel(false);return}
+  if(simIdx>=SIM.length)simIdx=0;
+  simLabel(true);
   const step=()=>{
-    const ex=simOffers[simIdx%simOffers.length];simIdx++;
-    const src=['قروب واتساب: دلالين جدة','قروب واتساب: عقارات الشمال','إعلان أرسله زميل'][simIdx%3];
-    const o=parse(ex.t);const hits=ingestOffer(o,src);
-    S.alerts.slice(0,hits).forEach(a=>a.fresh=true);render();
-    toast(hits?`لقطة جديدة! ${o.type} في ${o.district} تناسب زبونك`:`فحصنا عرض جديد (${o.type} في ${o.district}) — ما يناسب أحد`);
-    if(simIdx>=simOffers.length){clearInterval(simTimer);simTimer=null;lbl.textContent='شغّل محاكاة السوق';ic.className='ti ti-player-play'}
+    const st=SIM[simIdx];simIdx++;
+    if('m' in st){
+      const ex=EXAMPLES[st.m];const src=['قروب واتساب: دلالين جدة','قروب واتساب: عقارات الشمال','إعلان أرسله زميل'][simIdx%3];
+      const o=parse(ex.t);const hits=ingestMarket(o,src);
+      toast(hits?`لقطة! ${o.type} في ${o.district} تناسب زبونك`:`فحصنا عرض جديد (${o.type} في ${o.district}) وما يناسب أحد`);
+    }else{
+      const ev=NET_EVENTS[st.n];
+      if(ev.kind==='netOffer'){const o=clone(ev.o);const hits=ingestNetOffer(o);toast(hits?`دلال في الشبكة أضاف ${o.type} في ${o.district}، ويناسب زبونك`:`دلال في الشبكة أضاف عرض جديد`)}
+      else{const r=clone(ev.r);const hits=addNetReq(r);toast(hits?`دلال في الشبكة عنده زبون يدور ${r.type} في ${r.district}، وعرضك يناسبه!`:`دلال في الشبكة أضاف طلب زبون جديد`)}
+    }
+    if(simIdx>=SIM.length){clearInterval(simTimer);simTimer=null;simLabel(false)}
   };
-  step();simTimer=setInterval(step,3200);
+  step();simTimer=setInterval(step,3400);
 };
 
 /* اللصق والتحليل */
+const inp=document.getElementById('inp');
 const exBox=document.getElementById('examples');
 EXAMPLES.forEach(ex=>{const b=document.createElement('button');b.className='chip';b.textContent=ex.label;b.onclick=()=>{inp.value=ex.t;document.getElementById('inp-err').classList.remove('show')};exBox.appendChild(b)});
-const inp=document.getElementById('inp');
 inp.addEventListener('input',()=>document.getElementById('inp-err').classList.remove('show'));
-let pending=null;
 document.getElementById('btn-parse').onclick=()=>{
   if(!inp.value.trim()){document.getElementById('inp-err').classList.add('show');return}
-  const p=parse(inp.value);pending=p;
+  const p=parse(inp.value);
   const f=(k,v)=>`<div class="field ${v?'':'miss'}"><span>${k}</span><b>${v?esc(v):'ما لقيناه'}</b></div>`;
   let html=`<div class="card"><div class="alert-top"><b style="font-size:15px">النتيجة</b><span class="badge ${p.kind==='request'?'b-warn':'b-brand'}">${p.kind==='request'?'طلب زبون':'عرض عقار'}</span></div>
     <div class="fields">${f('النوع',p.type?p.type+' '+dealTxt(p.deal):'')}${f('الحي',p.district)}${f('المساحة',p.area?p.area+' م²':'')}${f(p.kind==='request'?'الميزانية':'السعر',p.price?money(p.price,p.deal):'')}</div>`;
   if(p.kind==='request'){
-    html+=`<label>وش اسم الزبون؟</label><input id="r-name" placeholder="مثلاً: أبو سلطان"><div class="err" id="r-err">اكتب اسم الزبون</div>
+    html+=`<label>وش اسم الزبون؟</label><input id="r-name" placeholder="مثلاً: أبو سلطان">
+      <label class="consent"><input type="checkbox" id="r-consent">الزبون موافق إننا نحفظ طلبه وبيانات تواصله، حسب سياسة الخصوصية</label>
+      <div class="err" id="r-err">اكتب اسم الزبون</div>
       <button class="btn btn-primary btn-block" id="btn-r-add" style="margin-top:10px"><i class="ti ti-user-plus"></i>أضفه لزبائني ودوّر له</button>`;
   }else{
     html+=`<button class="btn btn-primary btn-block" id="btn-o-add"><i class="ti ti-search"></i>طابقه مع زبائني</button>`;
@@ -452,49 +572,73 @@ document.getElementById('btn-parse').onclick=()=>{
   html+='</div>';
   document.getElementById('result').innerHTML=html;
   if(p.kind==='request'){
-    document.getElementById('r-name').addEventListener('input',()=>document.getElementById('r-err').classList.remove('show'));
+    const err=document.getElementById('r-err');
+    document.getElementById('r-name').addEventListener('input',()=>err.classList.remove('show'));
+    document.getElementById('r-consent').addEventListener('change',()=>err.classList.remove('show'));
     document.getElementById('btn-r-add').onclick=()=>{
       const name=document.getElementById('r-name').value.trim();
-      if(!name){document.getElementById('r-err').classList.add('show');return}
+      if(!name){err.textContent='اكتب اسم الزبون';err.classList.add('show');return}
+      if(!document.getElementById('r-consent').checked){err.textContent='لازم موافقة الزبون قبل ما نحفظ بياناته';err.classList.add('show');return}
       if(!p.type){toast('ما قدرنا نحدد نوع العقار، أضفه يدوياً من «زبائني»');return}
       const hits=addClient({name,deal:p.deal,type:p.type,district:p.district,area:p.area,budget:p.price||1e12});
       inp.value='';document.getElementById('result').innerHTML='';
-      toast(hits?`أضفنا ${name} ولقينا له ${hits} ${hits===1?'عرض':'عروض'} مناسبة`:`أضفنا ${name}، وبننبهك أول ما ينزل شي يناسبه`);
+      toast(hits?`أضفنا ${name} ولقينا له ${hits===1?'عرض واحد مناسب':hits+' عروض مناسبة'}`:`أضفنا ${name}، وبننبهك أول ما ينزل شي يناسبه`);
       go(hits?'home':'clients');
     };
   }else{
     document.getElementById('btn-o-add').onclick=()=>{
       if(!p.type){toast('ما قدرنا نحدد نوع العقار في الإعلان');return}
-      const hits=ingestOffer(p,'لصق يدوي');
-      S.alerts.slice(0,hits).forEach(a=>a.fresh=true);
+      const hits=ingestMarket(p,'لصق يدوي');
       inp.value='';document.getElementById('result').innerHTML='';
-      if(hits){toast(`لقطة! العرض يناسب ${hits} من زبائنك`);go('home')}
+      if(hits){toast(hits===1?'لقطة! العرض يناسب واحد من زبائنك':`لقطة! العرض يناسب ${hits} من زبائنك`);go('home')}
       else toast('حفظنا العرض، ما يناسب أحد من زبائنك حالياً');
     };
   }
 };
 
+/* القوائم */
+const num=s=>parseFloat(norm(s||'').replace(/[^\d.]/g,''))||null;
+[['f-type','m-type']].flat().forEach(id=>TYPES.forEach(t=>document.getElementById(id).add(new Option(t.n,t.n))));
+['f-district','m-district'].forEach(id=>DISTRICTS.forEach(d=>document.getElementById(id).add(new Option(d.n,d.n))));
+const toggle=id=>{const f=document.getElementById(id);f.style.display=f.style.display==='none'?'block':'none'};
+
 /* إضافة زبون يدوي */
-const fType=document.getElementById('f-type'),fDist=document.getElementById('f-district');
-TYPES.forEach(t=>fType.add(new Option(t.n,t.n)));
-DISTRICTS.forEach(d=>fDist.add(new Option(d.n,d.n)));
-document.getElementById('btn-show-form').onclick=()=>{const f=document.getElementById('client-form');f.style.display=f.style.display==='none'?'block':'none'};
-['f-name','f-budget'].forEach(id=>document.getElementById(id).addEventListener('input',()=>document.getElementById('form-err').classList.remove('show')));
+document.getElementById('btn-show-form').onclick=()=>toggle('client-form');
+['f-name','f-budget','f-consent'].forEach(id=>document.getElementById(id).addEventListener('input',()=>document.getElementById('form-err').classList.remove('show')));
 document.getElementById('btn-add-client').onclick=()=>{
-  const num=s=>parseFloat(norm(s).replace(/[^\d.]/g,''))||null;
+  const err=document.getElementById('form-err');
   const name=document.getElementById('f-name').value.trim(),budget=num(document.getElementById('f-budget').value);
-  if(!name||!budget){document.getElementById('form-err').classList.add('show');return}
-  const hits=addClient({name,deal:document.getElementById('f-deal').value,type:fType.value,district:fDist.value,area:num(document.getElementById('f-area').value),budget});
-  ['f-name','f-area','f-budget'].forEach(id=>document.getElementById(id).value='');
+  if(!name||!budget){err.textContent='اكتب الاسم والميزانية';err.classList.add('show');return}
+  if(!document.getElementById('f-consent').checked){err.textContent='لازم موافقة الزبون قبل ما نحفظ بياناته';err.classList.add('show');return}
+  const hits=addClient({name,deal:document.getElementById('f-deal').value,type:document.getElementById('f-type').value,district:document.getElementById('f-district').value,area:num(document.getElementById('f-area').value),budget});
+  ['f-name','f-area','f-budget'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-consent').checked=false;
   document.getElementById('client-form').style.display='none';
-  toast(hits?`لقينا لـ ${name} ${hits} ${hits===1?'عرض':'عروض'} مناسبة`:`أضفنا ${name}، وبننبهك أول ما ينزل شي يناسبه`);
+  toast(hits?`لقينا لـ ${name} ${hits===1?'عرض واحد مناسب':hits+' عروض مناسبة'}`:`أضفنا ${name}، وبننبهك أول ما ينزل شي يناسبه`);
 };
+
+/* إضافة عرض للدلال */
+document.getElementById('btn-show-mine').onclick=()=>toggle('mine-form');
+['m-price','m-license'].forEach(id=>document.getElementById(id).addEventListener('input',()=>document.getElementById('m-err').classList.remove('show')));
+document.getElementById('btn-add-mine').onclick=()=>{
+  const err=document.getElementById('m-err');
+  const price=num(document.getElementById('m-price').value),license=norm(document.getElementById('m-license').value).replace(/\D/g,'');
+  if(!price||!license){err.textContent='اكتب السعر ورقم ترخيص الإعلان';err.classList.add('show');return}
+  if(license.length<6){err.textContent='رقم الترخيص قصير، تأكد منه';err.classList.add('show');return}
+  const m={type:document.getElementById('m-type').value,deal:document.getElementById('m-deal').value,district:document.getElementById('m-district').value,area:num(document.getElementById('m-area').value),price,license};
+  const hits=addMine(m);
+  ['m-area','m-price','m-license'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('mine-form').style.display='none';
+  toast(hits?`عرضك يناسب ${hits===1?'طلب واحد':hits+' طلبات'}، شوف التنبيهات`:'حفظنا عرضك، وبننبهك أول ما يجي طلب يناسبه');
+};
+
+/* الاسم وإعادة التجربة */
 document.getElementById('btn-office').onclick=()=>{
   const v=prompt('اكتب اسم المكتب أو الدلال',S.office||'');
   if(v&&v.trim()){S.office=v.trim();save();render();toast('تم تغيير الاسم')}
 };
-document.getElementById('btn-reset').onclick=()=>{if(simTimer){clearInterval(simTimer);simTimer=null}simIdx=0;const off=S.office;S=fresh();if(off)S.office=off;save();render();go('home');document.querySelector('#btn-sim span').textContent='شغّل محاكاة السوق';document.querySelector('#btn-sim i').className='ti ti-player-play';toast('رجعنا التجربة من البداية')};
+document.getElementById('btn-reset').onclick=()=>{if(simTimer){clearInterval(simTimer);simTimer=null}simIdx=0;simLabel(false);const off=S.office;S=fresh();if(off)S.office=off;save();render();go('home');toast('رجعنا التجربة من البداية')};
 
+let S=load();
 render();
 setInterval(()=>{if(document.getElementById('v-home').classList.contains('active'))render()},60000);
 </script>
