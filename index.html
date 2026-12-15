@@ -97,6 +97,10 @@ label.consent input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-c
 .net-card .row b{display:block;font-size:20px;color:var(--net)}
 .net-card .row span{font-size:12px;color:var(--net)}
 .net-card p{font-size:12.5px;color:var(--net)}
+.filter-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--brand-soft);color:var(--brand);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13.5px;font-weight:500}
+.tap{cursor:pointer}
+.tap:active{transform:scale(.99)}
+.go{font-size:12px;color:var(--brand);margin-top:2px}
 .foot{text-align:center;font-size:12.5px;margin-top:22px;color:var(--muted)}
 .foot a{color:var(--brand)}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -139,6 +143,7 @@ nav button.active{color:var(--brand);font-weight:600}
         <button class="btn btn-primary" id="btn-sim"><i class="ti ti-player-play"></i><span>شغّل محاكاة السوق</span></button>
       </div>
       <h2><i class="ti ti-bell"></i>التنبيهات</h2>
+      <div class="filter-bar" id="filter-bar" style="display:none"><span></span><button class="small-link" id="btn-clear-filter">عرض كل التنبيهات ✕</button></div>
       <div id="alerts"></div>
     </section>
 
@@ -154,6 +159,7 @@ nav button.active{color:var(--brand);font-weight:600}
         <p>لما يكون عرضك يناسب زبون عند دلال ثاني، أو عرضه يناسب زبونك، نوصلكم ببعض وتتفقون على تقسيم العمولة. اسم زبونك ورقمه ما يطلعان لأي أحد، والشبكة تشوف مواصفات الطلب بس.</p>
       </div>
       <h2><i class="ti ti-home-dollar"></i>عروضي</h2>
+      <p class="hint" style="margin:-4px 0 10px">اضغط على العرض عشان تشوف اللقطات المناسبة له.</p>
       <div id="mine"></div>
       <button class="btn btn-block" id="btn-show-mine" style="margin-bottom:10px"><i class="ti ti-plus"></i>أضف عرض</button>
       <div class="card" id="mine-form" style="display:none">
@@ -191,6 +197,7 @@ nav button.active{color:var(--brand);font-weight:600}
     <!-- CLIENTS -->
     <section class="view" id="v-clients">
       <h2><i class="ti ti-users"></i>طلبات زبائنك</h2>
+      <p class="hint" style="margin:-4px 0 10px">اضغط على الزبون عشان تشوف اللقطات المناسبة له.</p>
       <div id="clients"></div>
       <button class="btn btn-block" id="btn-show-form" style="margin-bottom:10px"><i class="ti ti-user-plus"></i>أضف زبون يدوياً</button>
       <div class="card" id="client-form" style="display:none">
@@ -396,6 +403,8 @@ function score(o,c){
 
 /* ---------- الحالة ---------- */
 const KEY='laqta_demo_v2';
+let FILTER=null;
+function filterFn(f){return f.type==='client'?(a=>a.kind!=='mine-net'&&a.c.id===f.id):(a=>a.kind.startsWith('mine')&&a.o.id===f.id)}
 const clone=x=>JSON.parse(JSON.stringify(x));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function mk(kind,o,c,sc,source){return {id:'a'+uid(),kind,o:clone(o),c:clone(c),s:sc.s,why:sc.why,ts:Date.now(),source}}
@@ -488,19 +497,24 @@ function render(){
   document.getElementById('n-reqs').textContent=NET_BASE.reqs+S.netReqs.length;
   const dot=document.getElementById('dot');dot.textContent=S.unseen;dot.classList.toggle('show',S.unseen>0);
   const box=document.getElementById('alerts');
-  box.innerHTML=S.alerts.length?S.alerts.map(alertCard).join('')
-    :'<div class="card empty"><i class="ti ti-binoculars"></i>ما فيه تنبيهات للحين.<br>اضغط «شغّل محاكاة السوق» أو الصق إعلان من «أضف إعلان».</div>';
+  const list=FILTER?S.alerts.filter(filterFn(FILTER)):S.alerts;
+  const fb=document.getElementById('filter-bar');
+  fb.style.display=FILTER?'flex':'none';
+  if(FILTER)fb.querySelector('span').textContent=FILTER.label+' ('+list.length+')';
+  box.innerHTML=list.length?list.map(alertCard).join('')
+    :(FILTER?'<div class="card empty"><i class="ti ti-binoculars"></i>ما فيه لقطات لهذا الطلب حالياً.<br>بننبهك أول ما ينزل شي يناسبه.</div>'
+    :'<div class="card empty"><i class="ti ti-binoculars"></i>ما فيه تنبيهات للحين.<br>اضغط «شغّل محاكاة السوق» أو الصق إعلان من «أضف إعلان».</div>');
   S.alerts.forEach(a=>delete a.fresh);
   document.getElementById('mine').innerHTML=S.mine.length?S.mine.map(m=>{
     const n=S.alerts.filter(a=>a.kind.startsWith('mine')&&a.o.id===m.id).length;
-    return `<div class="card"><div class="alert-top"><b style="font-size:15px">${esc(m.type)} ${dealTxt(m.deal)} في ${esc(m.district)}</b>${n?`<span class="badge b-ok">${n} ${n===1?'لقطة':'لقطات'}</span>`:'<span class="badge b-brand">ندوّر…</span>'}</div>
+    return `<div class="card ${n?'tap':''}" ${n?`data-mine="${m.id}"`:''}><div class="alert-top"><b style="font-size:15px">${esc(m.type)} ${dealTxt(m.deal)} في ${esc(m.district)}</b>${n?`<span class="badge b-ok">${n} ${n===1?'لقطة':'لقطات'} ←</span>`:'<span class="badge b-brand">ندوّر…</span>'}</div>
       <div class="a-sub" style="margin:0">${offerSub(m)}</div><div style="margin-top:6px"><span class="note">ترخيص الإعلان: </span><span class="lic">${esc(m.license)}</span></div></div>`}).join('')
     :'<div class="card empty"><i class="ti ti-home-dollar"></i>ما أضفت عروض للحين</div>';
   document.getElementById('clients').innerHTML=S.clients.length?S.clients.map(c=>{
     const n=S.alerts.filter(a=>a.kind!=='mine-net'&&a.c.id===c.id).length;
-    return `<div class="card client"><div class="avatar">${esc(initials(c.name))}</div>
-      <div class="client-info"><b>${esc(c.name)}</b><p>${esc(reqLine(c))}</p></div>
-      ${n?`<span class="badge b-ok">${n} ${n===1?'لقطة':'لقطات'}</span>`:'<span class="badge b-brand">ندوّر…</span>'}</div>`}).join('')
+    return `<div class="card client ${n?'tap':''}" ${n?`data-client="${c.id}"`:''}><div class="avatar">${esc(initials(c.name))}</div>
+      <div class="client-info"><b>${esc(c.name)}</b><p>${esc(reqLine(c))}</p>${n?'<div class="go">اضغط لعرض اللقطات</div>':''}</div>
+      ${n?`<span class="badge b-ok">${n} ${n===1?'لقطة':'لقطات'} ←</span>`:'<span class="badge b-brand">ندوّر…</span>'}</div>`}).join('')
     :'<div class="card empty"><i class="ti ti-users"></i>ما عندك زبائن للحين</div>';
 }
 function toast(msg){const t=document.getElementById('toast');document.getElementById('toast-t').textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3000);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
@@ -512,7 +526,18 @@ function go(v){
 }
 
 /* ---------- الأحداث ---------- */
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='home')FILTER=null;go(b.dataset.v)});
+document.getElementById('btn-clear-filter').onclick=()=>{FILTER=null;render()};
+document.getElementById('clients').addEventListener('click',e=>{
+  const el=e.target.closest('[data-client]');if(!el)return;
+  const c=S.clients.find(x=>x.id===el.dataset.client);if(!c)return;
+  FILTER={type:'client',id:c.id,label:'لقطات '+c.name};go('home');
+});
+document.getElementById('mine').addEventListener('click',e=>{
+  const el=e.target.closest('[data-mine]');if(!el)return;
+  const m=S.mine.find(x=>x.id===el.dataset.mine);if(!m)return;
+  FILTER={type:'mine',id:m.id,label:'لقطات عرضك: '+m.type+' في '+m.district};go('home');
+});
 document.getElementById('alerts').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;
   const a=S.alerts.find(x=>x.id===b.dataset.id);if(!a)return;
